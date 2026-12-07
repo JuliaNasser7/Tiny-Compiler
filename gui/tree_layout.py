@@ -12,15 +12,37 @@ Node fields (tiny_parser/syntax_tree.py):
   node.label, node.shape ("rect" / "oval"), node.children (list), node.sibling
 """
 
+from tiny_parser.syntax_tree import Node
+
 # Spacing constants (pixels). Tune them when you see the drawing.
-NODE_W = 90        # width of one node box
-NODE_H = 36        # height of one node box
-H_GAP = 24         # horizontal gap between neighbouring subtrees
-V_GAP = 50         # vertical gap between a parent and its children
-MARGIN = 30        # space around the whole drawing
+NODE_W = 90  # width of one node box
+NODE_H = 36  # height of one node box
+H_GAP = 24  # horizontal gap between neighbouring subtrees
+V_GAP = 50  # vertical gap between a parent and its children
+MARGIN = 30  # space around the whole drawing
 
 
-def compute_layout(root):
+def subtree_width(node: Node) -> int:
+    """Return the width of this node and its descendants, excluding its sibling."""
+    children = node.children or []
+    if not children:
+        return NODE_W
+
+    children_width = sum(
+        subtree_width(child) + sibling_chain_width(child.sibling) for child in children
+    )
+    gaps_width = (len(children) - 1) * H_GAP
+    return max(NODE_W, children_width + gaps_width)
+
+
+def sibling_chain_width(node: Node | None) -> int:
+    """Return the width of a node and all following siblings, including gaps."""
+    if node is None:
+        return 0
+    return H_GAP + subtree_width(node) + sibling_chain_width(node.sibling)
+
+
+def compute_layout(root: Node):
     """Return {node: (x, y)} where (x, y) is the CENTER of each node.
 
     TODO (Member 1):
