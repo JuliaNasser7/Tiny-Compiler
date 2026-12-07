@@ -47,4 +47,4 @@ def test_sibling_chain_width_includes_gap_between_siblings():
     first = Node("first")
     first.sibling = Node("second")
 
-    assert sibling_chain_width(first) == 2 * NODE_W + 2 * H_GAP
+    assert sibling_chain_width(first) == 2 * NODE_W + H_GAP

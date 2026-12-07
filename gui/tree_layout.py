@@ -28,49 +28,67 @@ def subtree_width(node: Node) -> int:
     if not children:
         return NODE_W
 
-    children_width = sum(
-        subtree_width(child) + sibling_chain_width(child.sibling) for child in children
-    )
-    gaps_width = (len(children) - 1) * H_GAP
-    return max(NODE_W, children_width + gaps_width)
+    children_width = sum(sibling_chain_width(child) for child in children)
+    children_width += (len(children) - 1) * H_GAP
+    return max(NODE_W, children_width)
 
 
 def sibling_chain_width(node: Node | None) -> int:
-    """Return the width of a node and all following siblings, including gaps."""
+    """Return the width of a node and following siblings, including gaps."""
     if node is None:
         return 0
-    return H_GAP + subtree_width(node) + sibling_chain_width(node.sibling)
+    own_width = subtree_width(node)
+    if node.sibling is None:
+        return own_width
+    return own_width + H_GAP + sibling_chain_width(node.sibling)
+
+
+def place(node: Node, x_left, depth, positions):
+    """Add positions for this node, its descendants, and its sibling chain."""
+    current_width = subtree_width(node)
+    positions[node] = (
+        x_left + current_width / 2.0,
+        MARGIN + depth * (NODE_H + V_GAP),
+    )
+
+    children_width = sum(sibling_chain_width(child) for child in node.children)
+    if node.children:
+        children_width += (len(node.children) - 1) * H_GAP
+    children_x = x_left + (current_width - children_width) / 2.0
+
+    for index, child in enumerate(node.children):
+        place(child, children_x, depth + 1, positions)
+        children_x += sibling_chain_width(child)
+        if index < len(node.children) - 1:
+            children_x += H_GAP
+
+    if node.sibling is not None:
+        place(node.sibling, x_left + current_width + H_GAP, depth, positions)
 
 
 def compute_layout(root: Node):
     """Return {node: (x, y)} where (x, y) is the CENTER of each node.
 
-    TODO (Member 1):
-      1. Write subtree_width(node): the width needed by `node` and its
-         children (NOT its sibling).
-            - no children  -> NODE_W
-            - children     -> max(NODE_W, sum of children's full widths + gaps)
-         A child's "full width" includes the siblings chained after it
-         (a statement sequence such as then_part / body).
-      2. Write place(node, x_left, depth, positions):
-            - put `node` at the center of its own subtree width
-            - place each child below it (depth + 1), left to right
-            - then move x_left past this subtree and place node.sibling
-              at the same depth
-      3. Call place(root, MARGIN, 0, positions) and return positions.
-      4. Test on the factorial sample and compare with Fig. 3.9.
-         Also try a deeply nested program: nothing should overlap.
-
     Hint: iter_nodes(root) from tiny_parser.syntax_tree walks every node,
     which is handy for checking overlaps in a quick test.
     """
-    raise NotImplementedError
+    if root is None:
+        raise ValueError("root must be a syntax tree node, not None")
+
+    positions = {}
+    place(root, MARGIN, 0, positions)
+    return positions
 
 
 def drawing_size(positions):
     """Return (width, height) of the whole drawing, for the canvas scrollregion.
 
-    TODO (Member 1): use the largest x and y in `positions`, plus NODE_W/2,
-    NODE_H/2 and MARGIN.
+    The positions are node centers. Add half a node's dimensions and the outer
+    margin so the entire drawing remains visible within the scroll region.
     """
-    raise NotImplementedError
+    if not positions:
+        return 2 * MARGIN, 2 * MARGIN
+
+    max_x = max(x for x, _ in positions.values())
+    max_y = max(y for _, y in positions.values())
+    return max_x + NODE_W / 2 + MARGIN, max_y + NODE_H / 2 + MARGIN
