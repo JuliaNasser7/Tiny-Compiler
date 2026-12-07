@@ -1,0 +1,4 @@
+read, READ
+x, IDENTIFIER
+write, WRITE
+x, IDENTIFIER

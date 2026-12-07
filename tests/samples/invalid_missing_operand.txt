@@ -1,0 +1,3 @@
+x, IDENTIFIER
+:=, ASSIGN
++, PLUS

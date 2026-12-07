@@ -1,0 +1,11 @@
+if, IF
+x, IDENTIFIER
+=, EQUAL
+0, NUMBER
+then, THEN
+write, WRITE
+1, NUMBER
+else, ELSE
+write, WRITE
+2, NUMBER
+end, END
