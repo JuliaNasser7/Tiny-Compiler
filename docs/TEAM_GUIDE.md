@@ -86,11 +86,11 @@ Tree shape per construct:
 
 **Files:** `gui/tree_layout.py`, `tiny_parser/token_reader.py` (fixes only)
 
-- [ ] Implement `compute_layout(root)` in `gui/tree_layout.py`. Instructions are inside the file.
+- [X] Implement `compute_layout(root)` in `gui/tree_layout.py`. Instructions are inside the file.
   - Compute each subtree's width recursively, center the children under their parent, then place the sibling after the full width of the current subtree.
-- [ ] Implement `drawing_size(positions)`.
-- [ ] Compare the layout for the factorial program with Fig. 3.9 in the spec.
-- [ ] Try large and deeply nested programs to check nothing overlaps.
+- [X] Implement `drawing_size(positions)`.
+- [X] Compare the layout for the factorial program with Fig. 3.9 in the spec.
+- [X] Try large and deeply nested programs to check nothing overlaps.
 - [X] Fix any input problem Member 3 reports in `token_reader.py`. Keep error messages clear, with line numbers.
 - [ ] Optional: create `tiny_parser/scan_helper.py` with `scan_to_token_text(source) -> str` that runs `Scanner` and returns the lines in `value, TYPE` format (`from scanner.scanner import Scanner, format_token`). Member 4 hooks it to a button.
 
