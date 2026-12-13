@@ -31,3 +31,22 @@ def test_scan_to_token_text_returns_empty_string_for_empty_source():
 
 def test_scan_to_token_text_includes_scanner_error_tokens():
     assert scan_to_token_text("@") == "@, error"
+
+
+def test_scan_source_separates_valid_tokens_and_errors():
+    from tiny_parser.scan_helper import scan_source
+    text, errors = scan_source("read x @ ; write x")
+    assert text == "read, read\nx, Identifier\n;, semicolon\nwrite, write\nx, Identifier"
+    assert len(errors) == 1 and errors[0][0] == 1 and "@" in errors[0][1]
+
+
+def test_scan_source_without_errors():
+    from tiny_parser.scan_helper import scan_source
+    text, errors = scan_source("read x")
+    assert text == "read, read\nx, Identifier" and errors == []
+
+
+def test_scan_source_reports_unterminated_comment():
+    from tiny_parser.scan_helper import scan_source
+    _, errors = scan_source("{ never closed")
+    assert errors and "comment" in errors[0][1]

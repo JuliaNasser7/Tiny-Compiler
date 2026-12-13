@@ -1,4 +1,4 @@
-"""Reads 'value, TYPE' lines into Token objects.  Owner: Member 3
+"""Reads 'value, TYPE' lines into Token objects.
 
 Case-insensitive on TYPE, so scanner.py output ('Identifier', 'semicolon')
 and the spec format ('IDENTIFIER', 'SEMICOLON') are both accepted.
@@ -24,6 +24,11 @@ def parse_token_line(line, lineno):
     value, ttype = value.strip(), ttype.strip().upper()
     if not value:
         raise TokenFormatError(f"line {lineno}: empty token value")
+    if ttype == "ERROR":
+        raise TokenFormatError(
+            f"line {lineno}: '{value}' is a scanner error token "
+            "(lexical error); fix the source code and scan it again"
+        )
     if ttype not in VALID_TYPES:
         raise TokenFormatError(f"line {lineno}: unknown token type '{ttype}'")
     return Token(value, ttype)

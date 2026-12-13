@@ -1,4 +1,4 @@
-"""Entry point.  Owner: Member 4"""
+"""Entry point."""
 from gui.main_window import MainWindow
 
 if __name__ == "__main__":

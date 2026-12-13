@@ -1,7 +1,5 @@
 """Computes x/y positions for every node of the syntax tree.
 
-OWNER: Member 1        USED BY: gui/tree_view.py (Member 2)
-
 Rules (see Fig. 3.9 in the project spec):
   - children are placed BELOW their parent, centered under it
   - the sibling (next statement) is placed to the RIGHT of the whole subtree
@@ -12,10 +10,11 @@ Node fields (tiny_parser/syntax_tree.py):
   node.label, node.shape ("rect" / "oval"), node.children (list), node.sibling
 """
 
+from __future__ import annotations
 from tiny_parser.syntax_tree import Node
 
 # Spacing constants (pixels). Tune them when you see the drawing.
-NODE_W = 90  # width of one node box
+NODE_W = 120  # width of one node box
 NODE_H = 36  # height of one node box
 H_GAP = 24  # horizontal gap between neighbouring subtrees
 V_GAP = 50  # vertical gap between a parent and its children

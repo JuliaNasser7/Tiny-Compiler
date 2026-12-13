@@ -1,4 +1,4 @@
-"""Draws the syntax tree on a Tkinter canvas.  Owner: Member 2
+"""Draws the syntax tree on a Tkinter canvas.
 
 Rectangles for statements (shape == "rect"), ovals for expressions ("oval").
 Children go below the parent; siblings go to the right, joined by a horizontal line.

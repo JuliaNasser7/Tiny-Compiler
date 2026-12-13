@@ -31,7 +31,7 @@ All dimensions are in pixels:
 
 | Constant | Value | Purpose |
 | --- | ---: | --- |
-| `NODE_W` | 90 | Width reserved for each node shape |
+| `NODE_W` | 120 | Width reserved for each node shape |
 | `NODE_H` | 36 | Height reserved for each node shape |
 | `H_GAP` | 24 | Horizontal space between neighboring branches or siblings |
 | `V_GAP` | 50 | Extra vertical space between a node and the next tree level |

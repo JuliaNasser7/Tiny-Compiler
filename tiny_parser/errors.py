@@ -1,4 +1,4 @@
-"""Custom exceptions.  Owner: Member 3"""
+"""Custom exceptions."""
 
 
 class TokenFormatError(Exception):
